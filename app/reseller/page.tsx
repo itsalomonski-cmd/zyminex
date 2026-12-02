@@ -441,7 +441,8 @@ export default function ResellerPage() {
         />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <FadeIn>
+          {/* Hero renders statically (no fade-in) so the H1/LCP content paints on first render without waiting for JS. */}
+          <div>
             <div className="inline-flex items-center gap-2 bg-[#18181B] px-5 py-2.5 rounded-full mb-8 shadow-lg border border-[#39FF14]/40">
               <BadgeDollarSign className="w-4 h-4 text-[#39FF14] shrink-0" />
               <span className="text-[#F8FAFC] font-black text-xs uppercase tracking-widest whitespace-nowrap">
@@ -494,7 +495,7 @@ export default function ResellerPage() {
                 24/7 Support
               </span>
             </div>
-          </FadeIn>
+          </div>
         </div>
       </section>
 

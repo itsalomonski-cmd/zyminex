@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { ProductSchema, FAQSchema } from './components/PageSchemas';
 import { CONSTANTS, FREE_TRIAL_WHATSAPP_URL } from '@/lib/seo';
 import { blogPosts } from '@/lib/blog';
-import { blogImageProps } from '@/lib/blog-helpers';
+import { blogImageProps, optimizedImageUrl, optimizedSrcSet } from '@/lib/blog-helpers';
 import {
   PlayCircle,
   UserCheck,
@@ -32,6 +31,11 @@ import {
 import { FadeIn, FadeInStagger, FadeInItem } from './components/AnimatedSection';
 import AnimatedCounter from './components/AnimatedCounter';
 import ShareButtons from './components/ShareButtons';
+import PricingSection from './components/PricingSection';
+import MovieSlider from './components/MovieSlider';
+import PartnerSlider from './components/PartnerSlider';
+import GlobalServerMap from './components/GlobalServerMap';
+import FAQ from './components/FAQ';
 
 /* =========================================================
    ZYMINEX — BRAND COLOR SYSTEM
@@ -69,43 +73,15 @@ export const metadata: Metadata = {
 const HIDDEN_IMG_PLACEHOLDER =
   'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
-const LoadingSpinner = () => (
-  <div className="min-h-[600px] flex items-center justify-center">
-    <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#39FF14] border-t-transparent" />
-  </div>
-);
-
-const PricingSection = dynamic(() => import('./components/PricingSection'), {
-  loading: () => <LoadingSpinner />,
-});
-
-const MovieSlider = dynamic(() => import('./components/MovieSlider'), {
-  loading: () => (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-7xl mx-auto px-4">
-      {[...Array(4)].map((_, i) => (
-        <div key={i} className="aspect-[2/3] bg-[#0F2942]/60 rounded-2xl animate-pulse" />
-      ))}
-    </div>
-  ),
-});
-
-const PartnerSlider = dynamic(() => import('./components/PartnerSlider'), {
-  loading: () => <div className="h-32 bg-transparent max-w-7xl mx-auto" />,
-});
-
-const GlobalServerMap = dynamic(() => import('./components/GlobalServerMap'), {
-  loading: () => (
-    <div className="h-[400px] bg-[#0F2942]/60 rounded-3xl animate-pulse max-w-7xl mx-auto" />
-  ),
-});
-
-const FAQ = dynamic(() => import('./components/FAQ'), {
-  loading: () => (
-    <div className="min-h-[400px] flex items-center justify-center">
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-[#39FF14] border-t-transparent" />
-    </div>
-  ),
-});
+// PricingSection, MovieSlider, PartnerSlider, GlobalServerMap and FAQ are
+// imported statically. They were previously wrapped in next/dynamic, which
+// (in a Server Component) adds a Suspense boundary: their server-rendered HTML
+// was streamed to the end of the document inside <div hidden> blocks and only
+// moved into place by JavaScript. Crawlers that do not run JS saw loading
+// spinners instead of the pricing, catalog, server and FAQ content (including
+// the FAQ that the FAQPage schema describes), and the heading order was
+// scrambled. All five are rendered on first load anyway, so lazy-loading them
+// gave no JS saving.
 
 export default function Home() {
   return (
@@ -118,8 +94,12 @@ export default function Home() {
           ========================================================= */}
       <section className="relative px-4 pt-36 pb-12 md:pt-24 md:pb-16 lg:pt-38 lg:pb-20 overflow-hidden flex flex-col items-center justify-center min-h-[85vh] lg:min-h-[90vh] w-full bg-[#081425]">
         <div className="absolute inset-0 z-0">
+          {/* Served through the image optimizer: a 1920px original was sent to
+              every screen size (112 KB); phones now get ~15 KB. */}
           <img
-            src="/img/background.webp"
+            src={optimizedImageUrl('/img/background.webp', 1920)}
+            srcSet={optimizedSrcSet('/img/background.webp', [640, 828, 1200, 1920])}
+            sizes="100vw"
             alt=""
             fetchPriority="high"
             loading="eager"
@@ -143,7 +123,8 @@ export default function Home() {
           {/* Desktop-only decorative art: the file is requested only at the lg
               breakpoint (64rem), matching the container's `hidden lg:block`. */}
           <picture>
-            <source media={DESKTOP_ONLY_MEDIA} srcSet="/img/neon.webp" />
+            {/* Optimizer re-encodes the 509 KB lossless original (~162 KB at 1920w). */}
+            <source media={DESKTOP_ONLY_MEDIA} srcSet={optimizedSrcSet('/img/neon.webp', [1200, 1920])} sizes="80vw" />
             <img
               src={HIDDEN_IMG_PLACEHOLDER}
               alt=""
@@ -157,7 +138,8 @@ export default function Home() {
         <div className="absolute -top-20 left-1/3 -translate-x-1/2 w-[500px] h-[300px] bg-[#39FF14]/10 blur-[140px] rounded-full pointer-events-none z-[1]" />
         <div className="absolute bottom-0 right-1/4 w-[400px] h-[260px] bg-[#008000]/15 blur-[140px] rounded-full pointer-events-none z-[1]" />
 
-        <FadeIn className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center my-auto">
+        {/* Hero renders statically (no fade-in) so the H1/LCP content paints on first render without waiting for JS. */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center my-auto">
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
             <div className="inline-flex items-center gap-2 bg-[#0B1F35]/70 border border-[#39FF14]/50 px-4 py-2 rounded-full mb-6 backdrop-blur-md">
               <Medal className="w-4 h-4 text-[#39FF14]" />
@@ -212,7 +194,11 @@ export default function Home() {
               {/* Desktop-only hero art (parent is `hidden lg:block`): keep high
                   priority on desktop, but never download it on mobile. */}
               <picture>
-                <source media={DESKTOP_ONLY_MEDIA} srcSet="/img/hero.webp" />
+                <source
+                  media={DESKTOP_ONLY_MEDIA}
+                  srcSet={optimizedSrcSet('/img/hero.webp', [828, 1200, 1920])}
+                  sizes="(min-width: 80rem) 700px, 55vw"
+                />
                 <img
                   src={HIDDEN_IMG_PLACEHOLDER}
                   alt="Zyminex streaming live US TV channels in 4K Ultra HD quality"
@@ -223,7 +209,7 @@ export default function Home() {
               </picture>
             </div>
           </div>
-        </FadeIn>
+        </div>
       </section>
 
       {/* =========================================================
@@ -517,7 +503,8 @@ export default function Home() {
         <div className="w-full bg-[#081425] py-10 flex justify-center items-center transition-all duration-300">
           <div className="w-full max-w-[1100px] px-6 h-auto aspect-[5/2] flex justify-center items-center">
             <img
-              src="/img/sofa.webp"
+              src={optimizedImageUrl('/img/sofa.webp', 1200)}
+              srcSet={optimizedSrcSet('/img/sofa.webp', [640, 828, 1200])}
               alt="Zyminex playing on a Smart TV in a modern US living room"
               width={1200}
               height={480}
@@ -559,9 +546,9 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <FadeIn className="text-center mb-12">
-            <h3 className="text-4xl md:text-5xl font-black text-[#F8FAFC] mb-4 uppercase tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-black text-[#F8FAFC] mb-4 uppercase tracking-tight">
               ZYMINEX PERFORMANCE METRICS
-            </h3>
+            </h2>
             <p className="text-[#39FF14] text-base font-bold mt-4 uppercase tracking-wider">
               Trusted by subscribers across major US cities.
             </p>
@@ -858,7 +845,8 @@ export default function Home() {
             <div className="relative order-1 overflow-hidden rounded-[2.5rem] bg-[#0F2942] border-2 border-[#1E3A52] p-3 shadow-2xl transition-all duration-500 hover:border-[#39FF14]">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[1.8rem] sm:aspect-video lg:aspect-[5/4]">
                 <img
-                  src="/img/image-1.webp"
+                  src={optimizedImageUrl('/img/image-1.webp', 1200)}
+                  srcSet={optimizedSrcSet('/img/image-1.webp', [640, 828, 1200])}
                   alt="Zyminex 4K IPTV Provider service streaming in high definition on a Smart TV"
                   width={800}
                   height={600}
@@ -895,13 +883,13 @@ export default function Home() {
                 High Definition Playback
               </span>
 
-              <h3 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-[#F8FAFC] leading-[1.1] mb-6">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-[#F8FAFC] leading-[1.1] mb-6">
                 EXPERIENCE UNMATCHED <br />
                 <span className="text-[#39FF14] relative inline-block mt-1">
                   4K VIDEO CLARITY
                   <span className="absolute -bottom-1 left-0 right-0 h-1.5 bg-[#008000]/70 rounded-full" />
                 </span>
-              </h3>
+              </h2>
 
               <p className="text-base leading-relaxed text-[#94A3B8] font-medium">
                 When you connect to Zyminex&apos;s US servers, you tap into a network built for stability. We route your traffic through high-bandwidth nodes across the United States that cut down on buffering and keep 4K, Full HD, and HD streams looking their best — all at a stable 60FPS.
@@ -948,13 +936,13 @@ export default function Home() {
                 Match Day & Pay Per View
               </span>
 
-              <h3 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-[#F8FAFC] leading-[1.1] mb-6">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-[#F8FAFC] leading-[1.1] mb-6">
                 NEVER MISS A SINGLE <br />
                 <span className="text-[#39FF14] relative inline-block mt-1">
                   GAME OR EVENT
                   <span className="absolute -bottom-1 left-0 right-0 h-1.5 bg-[#008000]/70 rounded-full" />
                 </span>
-              </h3>
+              </h2>
 
               <p className="text-base leading-relaxed text-[#94A3B8] font-medium">
                 Sports fans need smooth feeds and fast response times. As a trusted IPTV Provider across the United States, Zyminex delivers the NFL, NBA, MLB, NHL, UFC, and pay-per-view fight nights — no fuss, no freezing.
@@ -996,7 +984,8 @@ export default function Home() {
             <div className="relative order-1 overflow-hidden rounded-[2.5rem] bg-[#0F2942] border-2 border-[#1E3A52] p-3 lg:order-2 shadow-2xl transition-all duration-500 hover:border-[#39FF14]">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[1.8rem] sm:aspect-video lg:aspect-[5/4]">
                 <img
-                  src="/img/bg-1.webp"
+                  src={optimizedImageUrl('/img/bg-1.webp', 1200)}
+                  srcSet={optimizedSrcSet('/img/bg-1.webp', [640, 828, 1200])}
                   alt="NFL match day streaming on a Zyminex Subscription"
                   width={800}
                   height={600}
@@ -1051,20 +1040,21 @@ export default function Home() {
           <div className="hidden md:block overflow-x-auto">
             <div className="rounded-3xl border border-[#39FF14]/30 overflow-hidden shadow-2xl">
               <div className="grid grid-cols-3 gap-0">
+                {/* Column labels of the comparison grid, not section headings. */}
                 <div className="p-6 border-b border-r border-[#1E3A52] bg-[#0B1F35]">
-                  <h3 className="text-lg font-black uppercase text-[#F8FAFC]">
+                  <p className="text-lg font-black uppercase text-[#F8FAFC]">
                     Feature Comparison
-                  </h3>
+                  </p>
                 </div>
                 <div className="p-6 border-b border-r border-[#1E3A52] bg-[#0B1F35]">
-                  <h3 className="text-lg font-black uppercase text-[#39FF14]">
+                  <p className="text-lg font-black uppercase text-[#39FF14]">
                     Zyminex Subscription
-                  </h3>
+                  </p>
                 </div>
                 <div className="p-6 border-b border-[#1E3A52] bg-[#0B1F35]">
-                  <h3 className="text-lg font-black uppercase text-[#94A3B8]">
+                  <p className="text-lg font-black uppercase text-[#94A3B8]">
                     Traditional Cable TV
-                  </h3>
+                  </p>
                 </div>
 
                 {[
@@ -1077,7 +1067,9 @@ export default function Home() {
                   { feature: 'Sports Events', us: 'NFL, NBA, MLB, UFC Included', cable: 'Extra Sports Package Fees', usIcon: true },
                   { feature: 'International Feeds', us: 'Global Networks Included', cable: 'Restricted Add-on Options' },
                 ].map((row, idx) => (
-                  <div key={idx} className="grid grid-cols-3 gap-0 contents">
+                  <div key={idx} className="contents">
+                    {/* `contents` lets the 3 cells join the parent 3-column grid; an extra
+                        `grid` class here overrode it and squeezed each row into one column. */}
                     <div className={`p-6 border-r border-b border-[#1E3A52] ${idx % 2 === 0 ? 'bg-[#0B1F35]' : 'bg-[#081425]'}`}>
                       <span className="text-[#F8FAFC] font-bold text-sm">{row.feature}</span>
                     </div>
@@ -1382,7 +1374,10 @@ export default function Home() {
           <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
             {blogPosts.slice(0, 3).map((post) => (
               <div key={post.id} className="group cursor-pointer h-full">
-                <Link href={`/blog/${post.slug}`} className="block h-full">
+                {/* The link sits on the title (so its anchor text is the
+                    article title, not the whole card) and its ::after overlay
+                    stretches over the card, which is the positioned ancestor,
+                    so the entire card stays clickable. */}
                   <div className="bg-[#0F2942] text-[#F8FAFC] rounded-3xl p-4 border-2 border-[#1E3A52] shadow-md hover:border-[#39FF14] hover:shadow-[0_20px_40px_rgba(57,255,20,0.15)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between h-full relative">
                     <div>
                       <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#081425]">
@@ -1411,7 +1406,12 @@ export default function Home() {
 
                       <div className="p-4 pt-6">
                         <h3 className="text-lg font-black text-[#F8FAFC] mb-2.5 group-hover:text-[#39FF14] transition-colors tracking-tight line-clamp-2 uppercase leading-snug">
-                          {post.title}
+                          <Link
+                            href={`/blog/${post.slug}`}
+                            className="after:absolute after:inset-0 after:z-10 after:rounded-3xl after:content-['']"
+                          >
+                            {post.title}
+                          </Link>
                         </h3>
 
                         <p className="text-[#94A3B8] text-xs font-semibold line-clamp-3 leading-relaxed mb-4">
@@ -1430,7 +1430,6 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                </Link>
               </div>
             ))}
           </FadeInStagger>

@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { CONSTANTS } from '@/lib/seo';
+import { optimizedImageUrl, optimizedSrcSet } from '@/lib/blog-helpers';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -103,7 +104,7 @@ export default function Header() {
       <header
         className={`fixed top-0 w-full z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#081425]/90 backdrop-blur-lg border-b border-[#39FF14] py-2.5 shadow-2xl'
+            ? 'bg-[rgba(8,20,37,0.9)] backdrop-blur-lg border-b border-[#39FF14] py-2.5 shadow-2xl'
             : 'bg-transparent py-4 border-b border-transparent'
         }`}
       >
@@ -114,8 +115,11 @@ export default function Header() {
             <div className="flex items-center">
               <Link href="/" className="flex items-center group cursor-pointer" aria-label={`${CONSTANTS.BRAND_NAME} Home`}>
                 <div className="h-10 flex items-center group-hover:scale-105 transition-transform duration-200">
+                  {/* 690px / 75 KB PNG shown at 160px: serve a resized WebP (~8-12 KB). */}
                   <img
-                    src="/img/zyminex-logo.png"
+                    src={optimizedImageUrl('/img/zyminex-logo.png', 384)}
+                    srcSet={optimizedSrcSet('/img/zyminex-logo.png', [256, 384])}
+                    sizes="160px"
                     alt={`${CONSTANTS.BRAND_NAME} - Premium IPTV Provider Logo`}
                     width={160}
                     height={40}

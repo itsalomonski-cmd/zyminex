@@ -6,9 +6,14 @@ import { zyminexFaqs } from '@/lib/page-faqs';
 const SITE_URL = CONSTANTS.SITE_URL;
 const BRAND = CONSTANTS.BRAND_NAME;
 const FOCUS_KEYWORD = CONSTANTS.FOCUS_KEYWORD;
-// Must match this route's real URL: it drives the canonical, og:url, hreflang
-// and every JSON-LD @id on the page.
+// Must match this route's real URL: it drives every JSON-LD @id on the page.
 const PAGE_URL = `${SITE_URL}/zyminex`;
+// Keyword cannibalization fix: this page has the same H1 and purpose as the
+// homepage ("Zyminex Premium IPTV Provider") and competed with it for the brand
+// queries (zyminex / zyminex iptv / zyminex tv). The page stays live for
+// visitors, but its canonical points to the homepage so search engines
+// consolidate ranking signals on one URL. It is also left out of sitemap.xml.
+const CANONICAL_URL = SITE_URL;
 
 const clampTitle = (s: string, max = 60): string =>
   s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
@@ -48,16 +53,16 @@ export const metadata: Metadata = {
   creator: BRAND,
   publisher: BRAND,
   alternates: {
-    canonical: PAGE_URL,
+    canonical: CANONICAL_URL,
     languages: {
-      'en-US': PAGE_URL,
-      'x-default': PAGE_URL,
+      'en-US': CANONICAL_URL,
+      'x-default': CANONICAL_URL,
     },
   },
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    url: PAGE_URL,
+    url: CANONICAL_URL,
     siteName: BRAND,
     locale: 'en_US',
     type: 'website',
@@ -128,7 +133,7 @@ const IptvPageSchema = () => {
         sku: `${BRAND.toUpperCase().replace(/\s+/g, '-')}-PREMIUM`,
         category: 'Streaming Service',
         description: `${BRAND} from ${BRAND}. Stream 55,000+ live channels and 150,000+ movies and TV shows in 4K Ultra HD. Guided WhatsApp setup, free trial available, USD pricing with no lock-in contract.`,
-        image: CONSTANTS.OG_IMAGE.url,
+        image: `${SITE_URL}${CONSTANTS.OG_IMAGE.url}`,
         brand: { '@type': 'Brand', name: BRAND },
         offers: [
           // ---- 1 Screen ----

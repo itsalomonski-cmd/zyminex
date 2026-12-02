@@ -264,7 +264,8 @@ export default function SupportPage() {
         />
 
         <div className="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center justify-center">
-          <FadeIn>
+          {/* Hero renders statically (no fade-in) so the H1/LCP content paints on first render without waiting for JS. */}
+          <div>
             <div className="inline-flex items-center gap-2 bg-[#18181B] px-4 py-2 rounded-full mb-6 shadow-md border border-[#39FF14]/40">
               <Mail className="w-4 h-4 text-[#39FF14]" />
               <span className="text-[#F8FAFC] font-black text-xs uppercase tracking-widest">
@@ -279,7 +280,7 @@ export default function SupportPage() {
             <p className="text-lg md:text-xl text-[#94A3B8] font-bold max-w-2xl mx-auto leading-relaxed">
               Questions about our IPTV channels, Smart TV setup, or payments? Our support team is available 24/7 via WhatsApp, email, and live chat.
             </p>
-          </FadeIn>
+          </div>
         </div>
       </section>
 

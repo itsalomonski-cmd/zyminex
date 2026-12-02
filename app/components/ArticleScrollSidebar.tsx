@@ -199,10 +199,11 @@ export default function ArticleScrollSidebar({
                 const relDate = formatPostDate(relPost.date);
 
                 return (
-                  <Link
+                  // Link on the title (anchor text = article title); its
+                  // ::after overlay covers the card so all of it stays clickable.
+                  <article
                     key={relPost.slug}
-                    href={`/blog/${relPost.slug}`}
-                    className="group block bg-[#09090B] rounded-2xl overflow-hidden border-2 border-[#27272A] hover:border-[#39FF14] hover:shadow-[0_15px_35px_rgba(57,255,20,0.15)] hover:-translate-y-1 transition-all duration-500 cursor-pointer"
+                    className="group relative block bg-[#09090B] rounded-2xl overflow-hidden border-2 border-[#27272A] hover:border-[#39FF14] hover:shadow-[0_15px_35px_rgba(57,255,20,0.15)] hover:-translate-y-1 transition-all duration-500 cursor-pointer"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-[#09090B]">
                       <img
@@ -237,7 +238,12 @@ export default function ArticleScrollSidebar({
                       </div>
 
                       <h3 className="text-sm font-black text-[#F8FAFC] uppercase tracking-tight leading-snug mb-2 line-clamp-2 group-hover:text-[#39FF14] transition-colors">
-                        {relPost.title}
+                        <Link
+                          href={`/blog/${relPost.slug}`}
+                          className="after:absolute after:inset-0 after:z-20 after:content-['']"
+                        >
+                          {relPost.title}
+                        </Link>
                       </h3>
 
                       <p className="text-[#94A3B8] text-xs font-medium leading-relaxed line-clamp-2 mb-3">
@@ -254,7 +260,7 @@ export default function ArticleScrollSidebar({
                         </div>
                       </div>
                     </div>
-                  </Link>
+                  </article>
                 );
               })}
             </div>

@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useId } from "react";
 import { CONSTANTS } from "@/lib/seo";
+import { optimizedImageUrl, optimizedSrcSet } from "@/lib/blog-helpers";
 import { channelsData } from "@/lib/channels-data";
 import { Facebook, Instagram, Twitter } from "lucide-react";
 
@@ -150,7 +151,9 @@ export default function Footer() {
               >
                 <div className="w-auto h-12 flex items-center group-hover:scale-105 transition-transform duration-200">
                   <img
-                    src="/img/zyminex-logo.png"
+                    src={optimizedImageUrl("/img/zyminex-logo.png", 640)}
+                    srcSet={optimizedSrcSet("/img/zyminex-logo.png", [256, 384, 640])}
+                    sizes="224px"
                     alt={`${CONSTANTS.FOCUS_KEYWORD} Logo`}
                     width={180}
                     height={48}

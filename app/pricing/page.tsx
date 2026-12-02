@@ -6,6 +6,7 @@ import PricingSection from '../components/PricingSection';
 import ShareButtons from '../components/ShareButtons';
 import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
 import { CONSTANTS } from '@/lib/seo';
+import { optimizedImageUrl, optimizedSrcSet } from '@/lib/blog-helpers';
 import { pricingFaqs } from '@/lib/page-faqs';
 import {
   ShieldCheck,
@@ -105,7 +106,9 @@ export default function PricingPage() {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="/img/bg-2.webp"
+            src={optimizedImageUrl('/img/bg-2.webp', 1920)}
+            srcSet={optimizedSrcSet('/img/bg-2.webp', [640, 828, 1200, 1920])}
+            sizes="100vw"
             alt=""
             fetchPriority="high"
             loading="eager"
@@ -128,30 +131,31 @@ export default function PricingPage() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#39FF14]/10 blur-[150px] rounded-full pointer-events-none z-0" />
 
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10 flex flex-col items-center justify-center">
-          <FadeInStagger className="flex flex-col items-center justify-center text-center">
-            <FadeInItem>
+          {/* Hero renders statically (no fade-in) so the H1/LCP content paints on first render without waiting for JS. */}
+          <div className="flex flex-col items-center justify-center text-center">
+            <div>
               <div className="inline-flex items-center gap-2 bg-[#18181B] px-4 py-2 rounded-full mb-6 shadow-md border border-[#39FF14]/40">
                 <Sparkles className="w-4 h-4 text-[#39FF14]" />
                 <span className="text-[#F8FAFC] font-black text-xs uppercase tracking-widest">
                   Best Value IPTV Subscription Plans 2026
                 </span>
               </div>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem>
+            <div>
               <h1 className="text-5xl md:text-7xl font-black text-[#F8FAFC] tracking-tighter uppercase mb-6 leading-none text-center">
                 IPTV SUBSCRIPTION PLANS & <br />
                 <span className="text-[#39FF14]">BEST PRICING</span>
               </h1>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem>
+            <div>
               <p className="text-lg md:text-xl text-[#94A3B8] font-bold max-w-2xl mx-auto leading-relaxed px-2 text-center mb-6">
                 Stream 55,000+ live channels and 150,000+ movies and TV shows in 4K on any device. Try it free first, get instant activation, and pay with zero hassle.
               </p>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem>
+            <div>
               <div className="flex flex-wrap justify-center gap-6 text-[#94A3B8] text-xs md:text-sm font-black uppercase tracking-widest">
                 <span className="flex items-center gap-2">
                   <Lock className="w-4 h-4 text-[#39FF14]" /> Instant Activation
@@ -163,8 +167,8 @@ export default function PricingPage() {
                   <ThumbsUp className="w-4 h-4 text-[#39FF14]" /> Free Trial First
                 </span>
               </div>
-            </FadeInItem>
-          </FadeInStagger>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -19,7 +19,7 @@ const PAGE_URL = `${SITE_URL}/privacy`;
 // ---------------------------------------------------------------------------
 export const metadata = generateSEOMetadata(
   'Privacy Policy & Data Protection',
-  `Read how ${BRAND} safeguards your privacy and personal data in compliance with global privacy law, including GDPR (EU), UK GDPR, CCPA (California), and Australian privacy law. 100% confidential.`,
+  `How ${BRAND} protects your personal data under global privacy law, including GDPR (EU), UK GDPR, CCPA (California), and Australian privacy law.`,
   '/privacy'
 );
 

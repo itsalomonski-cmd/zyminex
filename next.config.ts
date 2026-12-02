@@ -2,6 +2,8 @@ import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Do not advertise the framework in an `X-Powered-By: Next.js` response header.
+  poweredByHeader: false,
   eslint: {
     // Lint runs during `next build`; ESLint errors fail the build (warnings do not).
     ignoreDuringBuilds: false,

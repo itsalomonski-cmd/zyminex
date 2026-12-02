@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { CONSTANTS } from '@/lib/seo';
+import { optimizedImageUrl, optimizedSrcSet } from '@/lib/blog-helpers';
 import { setupFaqs } from '@/lib/page-faqs';
 import Link from 'next/link';
 import {
@@ -590,7 +591,9 @@ export default function SetupPage() {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="/img/bg-1.webp"
+            src={optimizedImageUrl('/img/bg-1.webp', 1920)}
+            srcSet={optimizedSrcSet('/img/bg-1.webp', [640, 828, 1200, 1920])}
+            sizes="100vw"
             alt=""
             fetchPriority="high"
             loading="eager"
@@ -611,39 +614,40 @@ export default function SetupPage() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#39FF14]/10 blur-[150px] rounded-full pointer-events-none z-0" />
 
         <div className="max-w-4xl mx-auto px-4 pt-24 text-center relative z-10 flex flex-col items-center justify-center">
-          <FadeInStagger className="flex flex-col items-center justify-center text-center">
-            <FadeInItem>
+          {/* Hero renders statically (no fade-in) so the H1/LCP content paints on first render without waiting for JS. */}
+          <div className="flex flex-col items-center justify-center text-center">
+            <div>
               <div className="inline-flex items-center gap-2 bg-[#18181B] px-4 py-2 rounded-full mb-6 shadow-md border border-[#39FF14]/40">
                 <Sparkles className="w-4 h-4 text-[#39FF14]" />
                 <span className="text-[#F8FAFC] font-black text-xs uppercase tracking-widest">
                   Easy {FOCUS_KEYWORD} Setup
                 </span>
               </div>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem>
+            <div>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-[#F8FAFC] tracking-tighter uppercase mb-6 leading-none text-center">
                 SET UP {FOCUS_KEYWORD.toUpperCase()} <br />
                 <span className="text-[#39FF14]">IN UNDER 10 MINUTES</span>
               </h1>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem>
+            <div>
               <p className="text-base sm:text-lg md:text-xl text-[#94A3B8] font-bold max-w-2xl mx-auto leading-relaxed px-2 text-center mb-6">
                 Install <strong className="text-[#F8FAFC]">IPTV Smarters Pro</strong> and let our support team handle the rest on WhatsApp. {FOCUS_KEYWORD} setup made simple for Firestick, Smart TV, Apple, and PC or Mac.
               </p>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem>
+            <div>
               <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-[#94A3B8] text-xs md:text-sm font-black uppercase tracking-widest">
                 <span className="flex items-center gap-2"><Lock className="w-4 h-4 text-[#39FF14]" /> Secure Setup</span>
                 <span className="flex items-center gap-2"><Zap className="w-4 h-4 text-[#39FF14]" /> 10 Min Setup</span>
                 <span className="flex items-center gap-2"><Headphones className="w-4 h-4 text-[#39FF14]" /> 24/7 Support</span>
                 <span className="flex items-center gap-2"><Users className="w-4 h-4 text-[#39FF14]" /> 50,000+ Viewers</span>
               </div>
-            </FadeInItem>
+            </div>
 
-            <FadeInItem className="mt-8 relative flex justify-center">
+            <div className="mt-8 relative flex justify-center">
               <button
                 ref={videoTriggerRef}
                 onClick={openVideo}
@@ -663,8 +667,8 @@ export default function SetupPage() {
                 </div>
               </button>
               <div className="absolute inset-0 rounded-full bg-[#39FF14]/15 animate-pulse blur-md scale-110 pointer-events-none" />
-            </FadeInItem>
-          </FadeInStagger>
+            </div>
+          </div>
         </div>
       </section>
 

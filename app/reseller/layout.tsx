@@ -124,8 +124,8 @@ const ResellerSchema = () => {
       {
         '@type': 'ImageObject',
         '@id': `${PAGE_URL}/#primaryimage`,
-        url: CONSTANTS.OG_IMAGE.url,
-        contentUrl: CONSTANTS.OG_IMAGE.url,
+        url: `${SITE_URL}${CONSTANTS.OG_IMAGE.url}`,
+        contentUrl: `${SITE_URL}${CONSTANTS.OG_IMAGE.url}`,
         width: CONSTANTS.OG_IMAGE.width,
         height: CONSTANTS.OG_IMAGE.height,
         caption: `${BRAND} IPTV Reseller Program ${YEAR}`,

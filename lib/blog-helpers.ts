@@ -66,6 +66,15 @@ export function optimizedImageUrl(src: string, width: number, quality = 75): str
   return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality}`;
 }
 
+/**
+ * `srcset` value serving `src` through the image optimizer at each width.
+ * Widths must be in Next's default deviceSizes/imageSizes lists
+ * (e.g. 256, 384, 640, 828, 1200, 1920) or the optimizer rejects them.
+ */
+export function optimizedSrcSet(src: string, widths: readonly number[]): string {
+  return widths.map((w) => `${optimizedImageUrl(src, w)} ${w}w`).join(', ');
+}
+
 /** src/srcSet/sizes props for an <img>; remote images are returned as-is. */
 export function blogImageProps(
   src: string,

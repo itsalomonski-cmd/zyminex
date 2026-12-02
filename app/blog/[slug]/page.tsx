@@ -7,6 +7,8 @@ import {
   optimizeArticleImages,
 } from '@/lib/blog-helpers';
 import { CONSTANTS } from '@/lib/seo';
+// CommonJS helper shared with the PostCSS layer-flattening plugin.
+import { boostCssText } from '@/postcss/layer-boost.cjs';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -55,9 +57,21 @@ function formatDate(dateStr: string): string {
 // the image optimizer (see optimizeArticleImages in lib/blog-helpers.ts).
 const ARTICLE_IMAGE_SIZES = '(max-width: 1024px) 100vw, 800px';
 
+// The article <style> block (ARTICLE_STYLE_BLOCK in lib/blog.ts) is unlayered
+// CSS. The site stylesheet has its cascade layers flattened at build time
+// (postcss/flatten-cascade-layers.cjs), which raises Tailwind's specificity, so
+// this block gets the same unlayered weight to keep overriding the utilities,
+// exactly as it did when Tailwind's rules were inside @layer.
+function boostInlineStyles(html: string): string {
+  return html.replace(
+    /<style>([\s\S]*?)<\/style>/gi,
+    (_m, css: string) => `<style>${boostCssText(css)}</style>`
+  );
+}
+
 function sanitizeContent(html: string): string {
   return optimizeArticleImages(
-    html
+    boostInlineStyles(html)
       .replace(/<h1(\s[^>]*)?>/gi, '<h2$1>')
       .replace(/<\/h1>/gi, '<\/h2>')
       .replace(/<h2([^>]*)>(.*?faq.*?)<\/h2>/gi, '<h2 id="faq-section"$1>$2</h2>'),

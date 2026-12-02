@@ -23,7 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}`, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${baseUrl}/pricing`, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/setup`, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/zyminex`, changeFrequency: 'weekly', priority: 0.95 },
+    // /zyminex is intentionally omitted: its canonical is the homepage
+    // (see app/zyminex/layout.tsx), and sitemaps should list canonical URLs only.
     { url: `${baseUrl}/reseller`, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/reviews`, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${baseUrl}/faq`, changeFrequency: 'weekly', priority: 0.85 },

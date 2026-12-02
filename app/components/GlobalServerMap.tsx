@@ -3,6 +3,7 @@
 import { FadeIn } from './AnimatedSection';
 import { Wifi, Server, ShieldCheck, Zap } from 'lucide-react';
 import { CONSTANTS } from '@/lib/seo';
+import { optimizedImageUrl, optimizedSrcSet } from '@/lib/blog-helpers';
 
 export default function GlobalServerMap() {
   return (
@@ -44,7 +45,9 @@ export default function GlobalServerMap() {
         {/* Medium-Sized Map Graphic */}
         <div className="relative mx-auto my-8 max-w-5xl px-4">
           <img
-            src="/img/global.png"
+            // 978 KB PNG original; the optimizer serves ~60-250 KB WebP by width.
+            src={optimizedImageUrl('/img/global.png', 1920)}
+            srcSet={optimizedSrcSet('/img/global.png', [640, 828, 1200, 1920])}
             alt={`Global IPTV server network coverage map for ${CONSTANTS.BRAND_NAME}`}
             width={1400}
             height={787}

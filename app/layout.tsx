@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Poppins, Montserrat } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import './globals.css';
 import Header from './components/Header';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -26,13 +26,9 @@ const poppins = Poppins({
   display: 'swap',
 });
 
-const montserrat = Montserrat({
-  weight: ['400', '500', '600', '700', '800', '900'],
-  style: ['normal', 'italic'],
-  subsets: ['latin'],
-  variable: '--font-montserrat',
-  display: 'swap',
-});
+// Montserrat was also loaded here (6 weights x normal/italic) but only exposed
+// as the CSS variable --font-montserrat, which nothing referenced. It was never
+// rendered, yet its files were preloaded on every page, so it was removed.
 
 const SITE_URL = `https://${CONSTANTS.DOMAIN}`;
 
@@ -214,8 +210,9 @@ const OrganizationSchema = () => (
         logo: {
           '@type': 'ImageObject',
           '@id': `${SITE_URL}/#logo`,
-          url: CONSTANTS.LOGO_IMAGE.url,
-          contentUrl: CONSTANTS.LOGO_IMAGE.url,
+          // Absolute URLs: JSON-LD is not resolved against metadataBase.
+          url: `${SITE_URL}${CONSTANTS.LOGO_IMAGE.url}`,
+          contentUrl: `${SITE_URL}${CONSTANTS.LOGO_IMAGE.url}`,
           width: CONSTANTS.LOGO_IMAGE.width,
           height: CONSTANTS.LOGO_IMAGE.height,
           caption: `${CONSTANTS.BRAND_NAME} Logo`,
@@ -223,8 +220,8 @@ const OrganizationSchema = () => (
         image: {
           '@type': 'ImageObject',
           '@id': `${SITE_URL}/#primaryimage`,
-          url: OG_IMAGE.url,
-          contentUrl: OG_IMAGE.url,
+          url: `${SITE_URL}${OG_IMAGE.url}`,
+          contentUrl: `${SITE_URL}${OG_IMAGE.url}`,
           width: OG_IMAGE.width,
           height: OG_IMAGE.height,
           caption: OG_IMAGE.alt,
@@ -288,15 +285,25 @@ export default function RootLayout({
   return (
     <html lang="en-US" suppressHydrationWarning className="scroll-smooth">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
+        {/* No Google Fonts preconnects: next/font self-hosts both fonts under
+            /_next/static/media, so the page never contacts fonts.googleapis.com
+            or fonts.gstatic.com. */}
+
+        {/* Framer Motion server-renders its entrance animations in their start
+            state (inline `opacity:0`), including the hero and its H1. When
+            JavaScript is unavailable (some crawlers, SEO preview renderers),
+            nothing ever animates them in and the content stays invisible. This
+            fallback only applies when scripts are disabled, so visitors with
+            JavaScript see exactly the same animations as before. */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<style>[style*="opacity:0"]{opacity:1!important;transform:none!important}</style>',
+          }}
         />
       </head>
       <body
-        className={`${poppins.className} ${montserrat.variable} antialiased min-h-screen bg-[#09090B] text-[#F8FAFC] selection:bg-[#39FF14] selection:text-[#09090B]`}
+        className={`${poppins.className} antialiased min-h-screen bg-[#09090B] text-[#F8FAFC] selection:bg-[#39FF14] selection:text-[#09090B]`}
         suppressHydrationWarning
       >
         <OrganizationSchema />

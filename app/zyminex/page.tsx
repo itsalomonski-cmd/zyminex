@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useId, useState } from 'react';
 import { CONSTANTS, FREE_TRIAL_WHATSAPP_URL } from '@/lib/seo';
+import { optimizedImageUrl, optimizedSrcSet } from '@/lib/blog-helpers';
 import { zyminexFaqs } from '@/lib/page-faqs';
 import { useHasMounted } from '@/hooks/use-has-mounted';
 import {
@@ -130,7 +131,9 @@ export default function HomePage() {
       <section className="relative px-15 py-24 md:py-40 overflow-hidden flex flex-col items-center justify-center text-center min-h-screen w-full bg-[#09090B]">
         <div className="absolute inset-0 z-0">
           <img
-            src="/img/background.webp"
+            src={optimizedImageUrl('/img/background.webp', 1920)}
+            srcSet={optimizedSrcSet('/img/background.webp', [640, 828, 1200, 1920])}
+            sizes="100vw"
             alt=""
             fetchPriority="high"
             loading="eager"
@@ -148,7 +151,8 @@ export default function HomePage() {
           }}
         />
 
-        <FadeIn className="relative z-10 max-w-5xl mx-auto flex flex-col items-center justify-center my-auto w-full">
+        {/* Hero renders statically (no fade-in) so the H1/LCP content paints on first render without waiting for JS. */}
+        <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center justify-center my-auto w-full">
           <div className="inline-flex items-center gap-2 bg-[#18181B]/80 border border-[#39FF14]/40 px-5 py-2 rounded-full mb-6 backdrop-blur-md">
             <Medal className="w-4 h-4 text-[#39FF14]" />
             <span className="text-[#F8FAFC] font-extrabold text-xs uppercase tracking-widest flex items-center gap-2">
@@ -193,7 +197,7 @@ export default function HomePage() {
               <CheckCircle2 className="w-5 h-5 text-[#39FF14]" /> Works On Any Player App
             </span>
           </div>
-        </FadeIn>
+        </div>
       </section>
 
       {/* 3 STEP SETUP */}
@@ -370,7 +374,8 @@ export default function HomePage() {
         <div className="w-full bg-black/40 py-10 flex justify-center items-center transition-all duration-300">
           <div className="w-full max-w-[1100px] px-6 h-auto aspect-[5/2] flex justify-center items-center">
             <img
-              src="/img/sofa.webp"
+              src={optimizedImageUrl('/img/sofa.webp', 1200)}
+              srcSet={optimizedSrcSet('/img/sofa.webp', [640, 828, 1200])}
               alt={`${BRAND} streaming on a Smart TV in a living room`}
               width={1200}
               height={480}

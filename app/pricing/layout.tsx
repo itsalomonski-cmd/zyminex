@@ -125,7 +125,7 @@ const PricingPageSchema = () => {
         '@id': `${PAGE_URL}/#product`,
         name: `${BRAND} IPTV Subscription Plans`,
         alternateName: CONSTANTS.FOCUS_KEYWORD,
-        image: CONSTANTS.OG_IMAGE.url,
+        image: `${SITE_URL}${CONSTANTS.OG_IMAGE.url}`,
         description: `${BRAND} offers premium IPTV plans starting at USD $35 with 55,000+ live channels, 150,000+ movies and TV shows in 4K Ultra HD. Setup is guided on WhatsApp and a free trial is available before you pay.`,
         brand: {
           '@type': 'Brand',

@@ -126,7 +126,7 @@ const SetupPageSchema = () => {
         },
         image: {
           '@type': 'ImageObject',
-          url: CONSTANTS.OG_IMAGE.url,
+          url: `${SITE_URL}${CONSTANTS.OG_IMAGE.url}`,
           width: CONSTANTS.OG_IMAGE.width,
           height: CONSTANTS.OG_IMAGE.height,
         },
