@@ -134,7 +134,7 @@ export default function HomePage() {
             src={optimizedImageUrl('/img/background.webp', 1920)}
             srcSet={optimizedSrcSet('/img/background.webp', [640, 828, 1200, 1920])}
             sizes="100vw"
-            alt=""
+            alt="Popcorn and 3D glasses on a red cinema seat in front of a glowing screen"
             fetchPriority="high"
             loading="eager"
             className="absolute inset-0 w-full h-full object-cover object-center brightness-[0.22]"

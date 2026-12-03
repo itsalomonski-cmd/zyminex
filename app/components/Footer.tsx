@@ -95,9 +95,9 @@ const flags = [
 ];
 
 const navigationLinks = [
-  { name: 'Home', href: '/' },
+  { name: 'Homepage', href: '/' },
   { name: 'Pricing & Plans', href: '/pricing' },
-  { name: 'Setup Guide', href: '/setup' },
+  { name: 'Installation Guide', href: '/setup' },
   { name: 'Reviews & Feedback', href: '/reviews' },
   { name: 'FAQ', href: '/faq' },
   { name: 'Blog & Guide', href: '/blog' },
@@ -165,7 +165,7 @@ export default function Footer() {
 
               <p className="text-sm md:text-base font-bold text-[#94A3B8] max-w-sm leading-relaxed mb-5">
                 Stream 55,000+ live channels and 150,000+ movies &amp; shows in 4K Ultra HD with{" "}
-                <strong className="text-[#39FF14]">{CONSTANTS.FOCUS_KEYWORD}</strong>.
+                <span className="font-black text-[#39FF14]">{CONSTANTS.FOCUS_KEYWORD}</span>.
                 Premium {CONSTANTS.SECONDARY_FOCUS_KEYWORD} plans, instant setup, and 24/7 support — all with no contract.
               </p>
 
@@ -216,9 +216,9 @@ export default function Footer() {
 
           {/* Navigation Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-[#F8FAFC] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#39FF14] pb-1 inline-block">
+            <p className="text-[#F8FAFC] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#39FF14] pb-1 inline-block">
               Navigation
-            </h3>
+            </p>
             <ul className="space-y-3 text-sm font-bold">
               {navigationLinks.map((link) => (
                 <li key={link.name}>
@@ -235,9 +235,9 @@ export default function Footer() {
 
           {/* Channel Packages */}
           <div className="lg:col-span-3">
-            <h3 className="text-[#F8FAFC] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#39FF14] pb-1 inline-block">
+            <p className="text-[#F8FAFC] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#39FF14] pb-1 inline-block">
               Channel Packages
-            </h3>
+            </p>
             <ul className="space-y-3 text-sm font-bold">
               {channelsData.map((category) => (
                 <li key={category.slug}>
@@ -254,9 +254,9 @@ export default function Footer() {
 
           {/* Legal Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-[#F8FAFC] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#39FF14] pb-1 inline-block">
+            <p className="text-[#F8FAFC] font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#39FF14] pb-1 inline-block">
               Legal
-            </h3>
+            </p>
             <ul className="space-y-3 text-sm font-bold">
               {legalLinks.map((link) => (
                 <li key={link.name}>

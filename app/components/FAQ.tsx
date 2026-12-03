@@ -45,7 +45,7 @@ export default function FAQ() {
         </h2>
         <p className="text-[#94A3B8] font-medium text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
           Everything you need to know about{' '}
-          <strong className="text-[#F8FAFC] font-bold">{CONSTANTS.BRAND_NAME}</strong>{' '}
+          <span className="text-[#F8FAFC] font-bold">{CONSTANTS.BRAND_NAME}</span>{' '}
           — IPTV Subscriptions, the instant email setup process, free trial, and the full channel lineup.
         </p>
       </FadeIn>

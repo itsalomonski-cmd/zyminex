@@ -16,6 +16,29 @@
 }
 
 /* ---------------------------------------------------------------------------
+   SLIDER CARD CLASSES
+   The poster and logo sliders repeat the same long utility lists on every
+   card (46 poster cards, 38 logo cards on the homepage). Naming them once here
+   keeps the rendered HTML much smaller; the styles are exactly the utilities
+   they replace (still in Tailwind's utilities layer via @utility).
+   --------------------------------------------------------------------------- */
+@utility slider-poster {
+  @apply flex-shrink-0 w-32 sm:w-40 md:w-48 lg:w-52 block cursor-pointer text-left bg-transparent border-none p-0 transition-transform duration-300 hover:-translate-y-2;
+}
+@utility slider-poster-frame {
+  @apply relative aspect-[2/3] rounded-xl overflow-hidden bg-[#18181B] border shadow-lg group-hover:shadow-2xl transition-all duration-300;
+}
+@utility slider-poster-img {
+  @apply w-full h-full object-cover transition-transform duration-500 group-hover:scale-105;
+}
+@utility partner-logo {
+  @apply flex items-center justify-center min-w-[120px] md:min-w-[150px] opacity-90 hover:opacity-100 transition-all duration-300 grayscale hover:grayscale-0;
+}
+@utility device-logo {
+  @apply flex items-center justify-center min-w-[120px] md:min-w-[150px] transition-all duration-300 hover:scale-105;
+}
+
+/* ---------------------------------------------------------------------------
    ACCESSIBILITY
    These rules are intentionally NOT inside a cascade layer: unlayered styles
    take precedence over Tailwind's layered utilities, so the keyboard focus ring

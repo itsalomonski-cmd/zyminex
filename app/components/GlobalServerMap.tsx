@@ -63,7 +63,7 @@ export default function GlobalServerMap() {
             <div className="flex justify-center mb-3">
               <Zap className="h-6 w-6 text-[#39FF14]" />
             </div>
-            <h3 className="text-base font-black uppercase text-[#F8FAFC]">Ultra-Low Latency</h3>
+            <p className="text-base font-black uppercase text-[#F8FAFC]">Ultra-Low Latency</p>
             <p className="text-xs text-[#94A3B8] mt-1 font-medium">
               Optimized global network routing for seamless live sports and instant channel switching.
             </p>
@@ -73,7 +73,7 @@ export default function GlobalServerMap() {
             <div className="flex justify-center mb-3">
               <Server className="h-6 w-6 text-[#39FF14]" />
             </div>
-            <h3 className="text-base font-black uppercase text-[#F8FAFC]">Redundant Servers</h3>
+            <p className="text-base font-black uppercase text-[#F8FAFC]">Redundant Servers</p>
             <p className="text-xs text-[#94A3B8] mt-1 font-medium">
               Automated failover systems ensure consistent delivery and uninterrupted performance.
             </p>
@@ -83,7 +83,7 @@ export default function GlobalServerMap() {
             <div className="flex justify-center mb-3">
               <ShieldCheck className="h-6 w-6 text-[#39FF14]" />
             </div>
-            <h3 className="text-base font-black uppercase text-[#F8FAFC]">99.9% Uptime</h3>
+            <p className="text-base font-black uppercase text-[#F8FAFC]">99.9% Uptime</p>
             <p className="text-xs text-[#94A3B8] mt-1 font-medium">
               Around-the-clock infrastructure monitoring for a reliable, hassle-free viewing experience.
             </p>

@@ -10,6 +10,11 @@ import { optimizedImageUrl, optimizedSrcSet } from '@/lib/blog-helpers';
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // The mobile drawer's links are rendered only once the drawer has been
+  // opened. Before, every page's HTML carried them as a hidden second copy of
+  // the desktop navigation, duplicating each anchor text ("Home", "Pricing",
+  // "Setup", "Blog", "Get Started") for crawlers.
+  const [menuMounted, setMenuMounted] = useState(false);
   const pathname = usePathname();
 
   // Close the mobile navigation drawer on route transition. Adjusting state
@@ -169,7 +174,10 @@ export default function Header() {
             <div className="lg:hidden flex items-center">
               <button
                 ref={toggleRef}
-                onClick={() => setIsOpen(!isOpen)}
+                onClick={() => {
+                  setMenuMounted(true);
+                  setIsOpen(!isOpen);
+                }}
                 className="text-[#39FF14] p-2.5 rounded-xl bg-[#0F2942] border border-[#39FF14]/30 z-50 relative active:scale-95 transition-transform cursor-pointer"
                 aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={isOpen}
@@ -204,6 +212,7 @@ export default function Header() {
           aria-hidden="true"
         />
 
+        {menuMounted && (
         <div className="relative z-10 w-full max-w-sm px-6 flex flex-col items-center gap-3">
           {navLinks.map((link) => (
             <Link
@@ -231,6 +240,7 @@ export default function Header() {
             </Link>
           </div>
         </div>
+        )}
       </div>
     </>
   );

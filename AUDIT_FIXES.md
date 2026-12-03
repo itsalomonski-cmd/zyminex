@@ -2,8 +2,8 @@
 
 **Date:** 2026-12-02
 **Site:** https://zyminex.plus (Next.js 15.5 App Router, Tailwind CSS v4.1, Vercel behind Cloudflare)
-**Status:** All changes are in the local working copy. **Nothing has been committed or deployed.**
-The live site still shows the old behaviour until this is deployed.
+**Status:** Sections 1–10 (first round) were committed by the owner in `4b0233d`. The Seobility
+follow-up in **section 11** is in the local working copy and is **not committed or deployed** yet.
 
 ---
 
@@ -235,3 +235,135 @@ The project has no automated test suite (no `test` script).
 
 Rankings and audit scores cannot be guaranteed. Off-site factors, such as the low number of referring
 domains, are outside the code.
+
+---
+
+## 11. Seobility follow-up (5 issues)
+
+Measured on the local production build (`next build`). Seobility reported 514.4 kB for the live
+homepage; the same build measured 513 kB locally before these changes.
+
+| # | Issue | Before | After (homepage) |
+|---|---|---|---|
+| 1 | HTML document size | 513 kB | **461.5 kB** (64 kB gzipped over the wire) |
+| 2 | Images without alt text | 48 | **0** (0 on all 37 pages) |
+| 3 | Headings | 64 (1 H1) | **41** (1 H1, no skipped levels) |
+| 4 | Internal anchor texts used more than once | 5 ("Home" ×3, "Pricing", "Setup", "Blog", "Get Started") | **0** |
+| 5 | "Zyminex" in `<strong>`/`<b>` | 2 (14 across the site) | **0** (0 across the site) |
+
+### 1. HTML document size
+
+**What makes the page large.** No base64 images (0.3 kB) and no oversized JSON-LD (8 kB). The size is
+markup: about 270 kB of HTML plus about 200 kB of the React data payload that Next.js embeds so the page
+can hydrate. Everything a server component renders appears in both, so long Tailwind class lists and
+inline SVG icons are paid for twice.
+
+**Fixes.**
+- **Poster slider (`MovieSlider.tsx`):** each row renders its posters twice so the loop is seamless.
+  The second copy starts off-screen (each row is over 3,000 px wide) and the loop only runs in the
+  browser, so it is now added after hydration instead of being server-rendered. That removes
+  46 poster cards from the HTML. Before hydration the rows were already static at the first poster,
+  so nothing visible changes.
+- **Repeated class lists moved into `globals.css`:** five long utility lists repeated on every slider
+  card (46 poster cards and 38 logo cards) are now named classes: `slider-poster`, `slider-poster-frame`,
+  `slider-poster-img`, `partner-logo` and `device-logo`. They are defined with `@utility` + `@apply`, so
+  they compile to exactly the same CSS and stay in the same cascade layer.
+- **Mobile menu links (`Header.tsx`):** rendered only after the menu is first opened (see item 4).
+  This also takes them out of every page's HTML.
+
+**Verified.** Computed styles of the slider cards, in normal and forced-hover state at 1440 px and
+390 px, are identical before and after the change (0 differences). Hover effects still apply:
+poster lift, logo grayscale and logo zoom.
+
+**Not reduced further, and why.**
+- **The pricing section (45 kB, 65 icons)** is a hard-locked component.
+- **The React data payload (about 200 kB)** is how the Next.js App Router works. Cutting it
+  substantially means restructuring the homepage, for example removing the separate mobile and
+  desktop versions of the comparison table or replacing inline icons with an SVG sprite. That would
+  be a larger, design-level change, best done as its own phase. It would save roughly 25–60 kB more.
+- **Seobility does not publish its size threshold.** Other tools use limits from 100 kB to 500 kB,
+  and search engines publish no ranking limit. Transfer size is what affects speed: 64 kB gzipped.
+
+### 2. Image alt attributes
+
+- **46 slider posters:** the second (loop) copy had `alt=""` on purpose. It now repeats the poster's
+  existing alt text. The slider is `aria-hidden`, so screen readers still don't read it twice.
+- **Decorative background images** now have alt text describing what they show (checked against the
+  image files): homepage, `/zyminex`, `/pricing` and `/setup` heroes, plus the neon wave on the
+  homepage. No keyword stuffing.
+
+### 3. Headings
+
+The homepage already had exactly one H1 and a valid H1 → H2 → H3 order. To reduce the count,
+23 short card labels that are not section titles are now `<p>` with the same classes. That covers
+the 3 setup steps, the 8 channel-category cards, the 6 device cards, the 3 server-map features and
+the 3 footer column titles. The footer change applies to every page. These render identically:
+Tailwind gives headings `font-size/font-weight: inherit`, and every converted element sets its own
+size and weight. Section headings, feature titles, FAQ questions and blog-card titles keep their
+heading tags.
+
+### 4. Duplicate anchor texts
+
+- **Header:** the hidden mobile menu was a second copy of the desktop navigation in every page's
+  HTML. It is now created the first time the menu is opened. Tested: the drawer opens with all 5 links,
+  Escape closes it and returns focus to the button, links navigate and the menu closes.
+- **Footer:** "Home" → "Homepage", "Setup Guide" → "Installation Guide". These clashed with the
+  header and with "Setup Guide" links on several pages.
+- **Articles (`lib/blog.ts`):** 12 repeated anchors in 7 posts were reworded to describe their target.
+  - "pricing page" → "current plans and prices" / "full plan and price list"
+  - "Zyminex" → "Zyminex IPTV"
+  - "View Plan" → "View 3-Month Plan" / "View 12-Month Plan"
+  - "Choose Plan" → "Choose 1-Device Plan" / "Choose 3-Device Plan"
+  - "Get Started" → "Start the 6-Month Plan" / "Start the 2-Device Plan"
+  - "FAQ" → "answers to common IPTV questions"
+  - "sports IPTV guide" → "Canadian sports streaming guide"
+  - "best IPTV for Firestick" → "Firestick IPTV setup walkthrough"
+  - "setup guide" → "step-by-step setup instructions"
+- **Setup page:** the second "View Plans" button → "Compare Plans".
+- **Terms page:** the body link "Refund & Guarantee Policy" (same as the footer link) → "Refund Policy".
+
+### 5. Bold "Zyminex"
+
+- **14 `<strong>` tags removed.** 3 were in components (FAQ intro, footer tagline, DMCA page) and 11 were
+  in article text. They were replaced with `<span>` plus the same font-weight class, so the page looks
+  the same but search engines no longer see repeated emphasised brand keywords.
+
+### Files changed in this round
+
+`app/globals.css`, `app/page.tsx`, `app/components/Header.tsx`, `app/components/Footer.tsx`,
+`app/components/MovieSlider.tsx`, `app/components/PartnerSlider.tsx`, `app/components/GlobalServerMap.tsx`,
+`app/components/FAQ.tsx`, `app/pricing/page.tsx` (alt only), `app/setup/page.tsx`, `app/terms/page.tsx`,
+`app/dmca/page.tsx`, `app/zyminex/page.tsx` (alt only), `lib/blog.ts`, and this report.
+
+Also in the owner's commit `4b0233d`: the header's scrolled background now uses `rgba(8,20,37,0.9)`,
+which compiles to `#081425e6`, instead of an `oklab()` colour that older browsers ignored. Before this,
+the header stayed transparent on scroll in those browsers.
+
+### Hard locks
+
+**Not touched:**
+- Channel lists and channel pages.
+- Copyrighted posters. Only the `alt` attribute and the render timing of the loop copy changed;
+  the images and their lists did not.
+- `PricingSection.tsx`, APIs and integrations.
+- Prices in the article pricing cards are unchanged; only the button labels changed.
+
+### Tests (this round)
+
+- **Build:** `next build` compiles and generates 41/41 pages. The only failure is the Windows-only
+  standalone symlink step (EPERM), the same as before; it does not happen on Vercel.
+- **Type-check and lint:** `tsc --noEmit` passes; `eslint` shows 0 errors and the same 26 warnings as
+  before.
+- **Browser console:** headless Chrome showed no errors on `/`, `/setup`, `/terms`, `/pricing`, `/faq`,
+  `/dmca`, `/channels/usa` and 3 changed articles.
+- **Slider styles:** computed styles are identical before and after (normal and hover, desktop and
+  mobile).
+
+### Remaining (found, not changed)
+
+| Item | Reason |
+|---|---|
+| Channel pages: breadcrumb "Home" duplicates the header "Home" | The breadcrumb is inside the channel pages (**hard lock** area) |
+| 404 page: its "Home / Setup / Blog" buttons repeat the header labels | The page is `noindex`; not audited by search engines |
+| Mobile menu: focus does not move to the first link when it opens | **Already happening before this round.** The 50 ms focus timer fires before the drawer's fade makes it focusable. A one-line fix (focus after the transition) is available if you want it |
+| Further HTML size reduction (pricing section, data payload) | See item 1: hard lock, or a design-level restructure |

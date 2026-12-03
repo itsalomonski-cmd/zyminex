@@ -165,7 +165,7 @@ export default function DMCAPage() {
               2. What We Do Not Host
             </h2>
             <p className="text-[#94A3B8] text-base font-medium leading-relaxed mb-4">
-              It is essential to emphasize that <strong className="text-[#F8FAFC]">{BRAND}</strong> does not broadcast, store, or host any streaming media, video files, or TV broadcasts on its own hardware.
+              It is essential to emphasize that <span className="font-bold text-[#F8FAFC]">{BRAND}</span> does not broadcast, store, or host any streaming media, video files, or TV broadcasts on its own hardware.
             </p>
             <p className="text-[#94A3B8] text-base font-medium leading-relaxed">
               Our service functions strictly as a technical interface and directory that indexes publicly available stream links. We have no ownership of, control over, or editorial influence on the content of streams published by external providers on the internet.

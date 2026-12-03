@@ -99,7 +99,7 @@ export default function PartnerSlider() {
             return (
               <div
                 key={`partner-${partner.name}-${idx}`}
-                className="flex items-center justify-center min-w-[120px] md:min-w-[150px] opacity-90 hover:opacity-100 transition-all duration-300 grayscale hover:grayscale-0"
+                className="partner-logo"
               >
                 <div className="relative w-20 h-20 md:w-28 md:h-28">
                   <img
@@ -147,7 +147,7 @@ export default function PartnerSlider() {
             return (
               <div
                 key={`device-${device.name}-${idx}`}
-                className="flex items-center justify-center min-w-[120px] md:min-w-[150px] transition-all duration-300 hover:scale-105"
+                className="device-logo"
               >
                 <div className="relative w-20 h-20 md:w-28 md:h-28 flex items-center justify-center">
                   <img

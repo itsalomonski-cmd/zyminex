@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useSyncExternalStore } from 'react';
 import { CONSTANTS } from '@/lib/seo';
 
 const FOCUS_KEYWORD = CONSTANTS.FOCUS_KEYWORD;
@@ -159,6 +159,10 @@ const sports: SliderItem[] = Array.from({ length: SPORTS_COUNT }).map((_, i) => 
   };
 });
 
+// true in the browser after hydration, false during server rendering.
+const noopSubscribe = () => () => {};
+const useIsClient = () => useSyncExternalStore(noopSubscribe, () => true, () => false);
+
 const scrollToPricing = () => {
   const pricingSection = document.getElementById('pricing-section');
   if (pricingSection) {
@@ -183,7 +187,12 @@ const InfiniteSlider = ({
   cardBorderColor?: string;
 }) => {
   const [failedImages, setFailedImages] = useState<{ [key: string]: boolean }>({});
-  const infiniteItems = useMemo(() => [...items, ...items], [items]);
+  // The second copy only exists for the seamless loop. It starts off-screen
+  // (each row is wider than any viewport) and the loop only runs in the
+  // browser, so it is added after hydration instead of being server-rendered:
+  // this halves the slider's HTML (46 fewer poster cards in the document).
+  const isClient = useIsClient();
+  const infiniteItems = useMemo(() => (isClient ? [...items, ...items] : items), [items, isClient]);
   const duration = (items.length * speed) / 10;
 
   return (
@@ -205,8 +214,10 @@ const InfiniteSlider = ({
       >
         {infiniteItems.map((item, idx) => {
           const key = `${item.id}-${idx}`;
-          const isDuplicate = idx >= items.length;
-          const altText = isDuplicate ? '' : item.alt;
+          // The second copy (for the seamless loop) carries the same alt text:
+          // empty alts were reported as missing by SEO audits, and the whole
+          // slider is aria-hidden, so screen readers do not hear it twice.
+          const altText = item.alt;
 
           return (
             <button
@@ -214,10 +225,10 @@ const InfiniteSlider = ({
               onClick={scrollToPricing}
               tabIndex={idx >= items.length ? -1 : 0}
               aria-hidden="true"
-              className="flex-shrink-0 w-32 sm:w-40 md:w-48 lg:w-52 block cursor-pointer group text-left bg-transparent border-none p-0 transition-transform duration-300 hover:-translate-y-2"
+              className="group slider-poster"
             >
               <div
-                className="relative aspect-[2/3] rounded-xl overflow-hidden bg-[#18181B] border shadow-lg group-hover:shadow-2xl transition-all duration-300"
+                className="slider-poster-frame"
                 style={{ borderColor: cardBorderColor }}
               >
                 {!failedImages[key] ? (
@@ -226,7 +237,7 @@ const InfiniteSlider = ({
                     alt={altText}
                     width={208}
                     height={312}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="slider-poster-img"
                     // The slider always sits below the hero, so no poster is
                     // above the fold; lazy-load all of them.
                     loading="lazy"

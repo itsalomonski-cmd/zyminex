@@ -100,7 +100,7 @@ export default function Home() {
             src={optimizedImageUrl('/img/background.webp', 1920)}
             srcSet={optimizedSrcSet('/img/background.webp', [640, 828, 1200, 1920])}
             sizes="100vw"
-            alt=""
+            alt="Popcorn and 3D glasses on a red cinema seat in front of a glowing screen"
             fetchPriority="high"
             loading="eager"
             className="absolute inset-0 w-full h-full object-cover object-center brightness-[0.28]"
@@ -127,7 +127,7 @@ export default function Home() {
             <source media={DESKTOP_ONLY_MEDIA} srcSet={optimizedSrcSet('/img/neon.webp', [1200, 1920])} sizes="80vw" />
             <img
               src={HIDDEN_IMG_PLACEHOLDER}
-              alt=""
+              alt="Green neon light wave decoration"
               loading="eager"
               className="absolute inset-0 w-full h-full object-cover object-bottom-right opacity-80"
               aria-hidden="true"
@@ -265,9 +265,9 @@ export default function Home() {
                   Step One
                 </div>
 
-                <h3 className="text-2xl font-black text-[#F8FAFC] mb-3 uppercase tracking-tight group-hover:text-[#39FF14] transition-colors">
+                <p className="text-2xl font-black text-[#F8FAFC] mb-3 uppercase tracking-tight group-hover:text-[#39FF14] transition-colors">
                   Choose Your Plan
-                </h3>
+                </p>
 
                 <p className="text-[#94A3B8] text-sm font-medium leading-relaxed mb-6">
                   Pick the Zyminex Subscription that fits your household. Choose 1, 2, or 3 simultaneous screens and lock in a 3, 6, or 12-month term. Plans are available in USD with no hidden fees, no surprise charges, and no contract you can&apos;t cancel.
@@ -311,9 +311,9 @@ export default function Home() {
                   Step Two
                 </div>
 
-                <h3 className="text-2xl font-black text-[#F8FAFC] mb-3 uppercase tracking-tight group-hover:text-[#39FF14] transition-colors">
+                <p className="text-2xl font-black text-[#F8FAFC] mb-3 uppercase tracking-tight group-hover:text-[#39FF14] transition-colors">
                   Get Instant Credentials
-                </h3>
+                </p>
 
                 <p className="text-[#94A3B8] text-sm font-medium leading-relaxed mb-6">
                   Your M3U playlist and Xtream Codes login land in your inbox shortly after checkout. Fire up a player like IPTV Extreme Pro, TiviMate, or Smart IPTV, paste your credentials, and you&apos;re live. Works on Firestick, Android TV, Apple TV, Smart TVs, phones, and desktop.
@@ -357,9 +357,9 @@ export default function Home() {
                   Step Three
                 </div>
 
-                <h3 className="text-2xl font-black text-[#F8FAFC] mb-3 uppercase tracking-tight group-hover:text-[#39FF14] transition-colors">
+                <p className="text-2xl font-black text-[#F8FAFC] mb-3 uppercase tracking-tight group-hover:text-[#39FF14] transition-colors">
                   Stream &amp; Enjoy
-                </h3>
+                </p>
 
                 <p className="text-[#94A3B8] text-sm font-medium leading-relaxed mb-6">
                   Dive into live channels, catch every NFL, NBA, MLB, NHL, UFC, and PPV event, and binge on-demand titles. Questions along the way? Our 24/7 support team is on call — real people, real answers, no waiting in line.
@@ -815,9 +815,9 @@ export default function Home() {
                     <div className="w-10 h-10 rounded-xl bg-[#081425] flex items-center justify-center shrink-0 border border-[#39FF14]/40 shadow-md">
                       {item.iconSvg}
                     </div>
-                    <h3 className="font-black text-[#F8FAFC] text-base uppercase tracking-wider">
+                    <p className="font-black text-[#F8FAFC] text-base uppercase tracking-wider">
                       {item.cat}
-                    </h3>
+                    </p>
                   </div>
                   <p className="text-[#94A3B8] font-semibold text-xs leading-relaxed">
                     {item.channels}
@@ -1308,9 +1308,9 @@ export default function Home() {
                         <Icon className="w-7 h-7 text-[#39FF14] transition-all duration-300" />
                       </div>
                       <div>
-                        <h3 className="text-base font-black text-[#F8FAFC] uppercase tracking-wide leading-tight">
+                        <p className="text-base font-black text-[#F8FAFC] uppercase tracking-wide leading-tight">
                           {device.tag}
-                        </h3>
+                        </p>
                         <p className="text-xs font-bold text-[#94A3B8] mt-0.5">{device.desc}</p>
                       </div>
                     </div>

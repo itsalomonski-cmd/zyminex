@@ -293,7 +293,7 @@ export default function TermsPage() {
             <p className="text-[#94A3B8] text-base font-medium leading-relaxed mb-4">
               This guarantee applies to genuine service problems only. It does not cover change of mind requests, personal preference, local internet issues, or device incompatibility on your end. Full details are available in our{' '}
               <Link href="/refund-policy" className="text-[#39FF14] font-black hover:underline">
-                Refund &amp; Guarantee Policy
+                Refund Policy
               </Link>
               .
             </p>

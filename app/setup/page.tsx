@@ -594,7 +594,7 @@ export default function SetupPage() {
             src={optimizedImageUrl('/img/bg-1.webp', 1920)}
             srcSet={optimizedSrcSet('/img/bg-1.webp', [640, 828, 1200, 1920])}
             sizes="100vw"
-            alt=""
+            alt="Woman in 3D glasses eating popcorn while watching TV on the sofa"
             fetchPriority="high"
             loading="eager"
             className="absolute inset-0 w-full h-full object-cover brightness-[0.2]"
@@ -802,7 +802,7 @@ export default function SetupPage() {
               Back to Home
             </Link>
             <Link href="/pricing" className="w-full sm:w-auto text-center whitespace-nowrap px-6 py-4 rounded-full bg-[#18181B] text-[#F8FAFC] font-black text-sm uppercase tracking-widest transition-transform hover:scale-105 border-2 border-[#27272A] hover:border-[#39FF14] cursor-pointer">
-              View Plans
+              Compare Plans
             </Link>
           </div>
         </motion.div>

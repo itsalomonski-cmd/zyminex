@@ -109,7 +109,7 @@ export default function PricingPage() {
             src={optimizedImageUrl('/img/bg-2.webp', 1920)}
             srcSet={optimizedSrcSet('/img/bg-2.webp', [640, 828, 1200, 1920])}
             sizes="100vw"
-            alt=""
+            alt="Family with 3D glasses and popcorn watching a movie in a cinema"
             fetchPriority="high"
             loading="eager"
             className="absolute inset-0 w-full h-full object-cover brightness-[0.2]"
